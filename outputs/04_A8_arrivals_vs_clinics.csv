@@ -1,0 +1,25 @@
+location_id,name,tier,country,clinic_events,arrivals,arrivals_1to3d_before_clinic,arrivals_other
+L01,Port Alder,hub,C01,0,2257,0,2257
+L02,Wrenford,secondary,C01,1,604,51,553
+L03,Greywick,secondary,C01,1,624,47,577
+L04,Stonebay,secondary,C01,0,572,0,572
+L05,Crown Quay,hub,C02,0,1218,0,1218
+L06,Millhaven,secondary,C02,0,329,0,329
+L07,Rosethorn,secondary,C02,1,349,42,307
+L08,Elswick,secondary,C02,0,334,0,334
+L09,North Mere,hub,C03,0,1190,0,1190
+L10,Bracken,secondary,C03,0,302,0,302
+L11,Sedgeport,secondary,C03,0,338,0,338
+L12,Larkbridge,secondary,C03,0,276,0,276
+L13,Lake Vesper,hub,C04,0,1106,0,1106
+L14,Ashmill,secondary,C04,1,300,48,252
+L15,Bramble Quay,secondary,C04,0,267,0,267
+L16,Low Heath,secondary,C04,0,253,0,253
+L17,Southpoint,hub,C05,0,959,0,959
+L18,New Kiln,secondary,C05,0,259,0,259
+L19,Red Fen,secondary,C05,0,265,0,265
+L20,Old Orchard,secondary,C05,1,293,36,257
+L21,Cape Lantern,hub,C06,0,826,0,826
+L22,Clearbrook,secondary,C06,0,228,0,228
+L23,High Dune,secondary,C06,0,244,0,244
+L24,Willow Head,secondary,C06,0,225,0,225

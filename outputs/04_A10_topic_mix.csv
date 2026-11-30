@@ -1,0 +1,6 @@
+event_id,city,status,window_mentions,topic_mix_window,topic_mix_other_days
+E043,Wrenford,confirmed,55,"{'field-operations': 0.82, 'methods': 0.11, 'administration': 0.07}","{'methods': 0.37, 'administration': 0.3, 'field-operations': 0.29, 'repair-passport': 0.03}"
+E044,Rosethorn,confirmed,52,"{'field-operations': 0.75, 'administration': 0.13, 'methods': 0.1, 'repair-passport': 0.02}","{'methods': 0.45, 'administration': 0.3, 'field-operations': 0.23, 'repair-passport': 0.02}"
+E045,Ashmill,confirmed,57,"{'field-operations': 0.86, 'methods': 0.07, 'administration': 0.05, 'repair-passport': 0.02}","{'methods': 0.42, 'administration': 0.34, 'field-operations': 0.22, 'repair-passport': 0.03}"
+E046,Old Orchard,confirmed,48,"{'field-operations': 0.79, 'administration': 0.1, 'methods': 0.1}","{'methods': 0.45, 'administration': 0.33, 'field-operations': 0.2, 'repair-passport': 0.03}"
+E047,Greywick,drill,53,"{'field-operations': 0.91, 'methods': 0.08, 'administration': 0.02}","{'methods': 0.45, 'administration': 0.32, 'field-operations': 0.19, 'repair-passport': 0.03}"

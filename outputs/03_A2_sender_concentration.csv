@@ -1,0 +1,25 @@
+location_id,name,human_mentions,distinct_senders,top_sender_mentions,top10_senders_share_pct
+L01,Port Alder,8576,4941,12,1.21
+L02,Wrenford,718,675,4,3.9
+L03,Greywick,654,626,3,3.21
+L04,Stonebay,598,563,3,3.68
+L05,Crown Quay,8693,5013,12,1.3
+L06,Millhaven,564,536,3,3.72
+L07,Rosethorn,633,594,3,3.32
+L08,Elswick,583,549,3,4.12
+L09,North Mere,8480,4993,12,1.2
+L10,Bracken,555,531,2,3.6
+L11,Sedgeport,650,618,3,3.23
+L12,Larkbridge,610,566,3,3.61
+L13,Lake Vesper,8580,5004,13,1.31
+L14,Ashmill,644,610,3,3.73
+L15,Bramble Quay,591,559,3,3.89
+L16,Low Heath,578,540,3,4.33
+L17,Southpoint,8560,5014,12,1.17
+L18,New Kiln,600,567,3,3.5
+L19,Red Fen,615,577,4,4.39
+L20,Old Orchard,635,605,3,3.62
+L21,Cape Lantern,8511,5008,13,1.25
+L22,Clearbrook,569,543,3,3.87
+L23,High Dune,579,551,3,3.63
+L24,Willow Head,561,531,3,4.1

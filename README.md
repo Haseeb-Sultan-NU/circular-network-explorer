@@ -7,3 +7,13 @@ Put the CSVs in `data/` (not tracked by git), then run `python3 scripts/01_profi
 3. Run investigations, record source IDs
 4. Build D3 platform
 5. Package and rehearse
+
+## Run the analysis
+```
+pip install pandas
+python3 scripts/01_profile.py      # validation and profile
+python3 scripts/02_explore.py      # city measures, August service burst
+python3 scripts/03_investigate.py  # tests for questions A and B
+python3 scripts/04_checks.py       # follow-up checks
+```
+Docs: `docs/investigation_plan.md`, `docs/findings.md`. Results: `outputs/`. Status: phases 1-3 done; dashboard (D3) not built yet.

@@ -1,0 +1,6 @@
+event_id,location_id,date,status,match,checkins,city,pct
+E043,L02,2025-09-17,confirmed,44,57,Wrenford,77.2
+E044,L07,2025-10-08,confirmed,38,47,Rosethorn,80.9
+E045,L14,2025-10-22,confirmed,46,59,Ashmill,78.0
+E046,L20,2025-11-12,confirmed,35,50,Old Orchard,70.0
+E047,L03,2025-11-19,drill,4,4,Greywick,100.0

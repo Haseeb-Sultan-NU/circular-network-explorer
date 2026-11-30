@@ -1,0 +1,4 @@
+window_days_rel_event,checkins,with_arrival,attendee_match_pct,random_person_match_pct,event_date_plus45_match_pct,nonlocal_match_pct,local_match_pct,confirmed_match_pct,drill_match_pct
+"[-7,0]",1259,168,13.3,0.16,0.08,13.3,13.3,13.1,100.0
+"[-3,3]",1259,168,13.3,0.0,0.16,13.3,13.3,13.1,100.0
+"[-14,0]",1259,168,13.3,0.0,0.16,13.3,13.3,13.1,100.0
