@@ -15,5 +15,5 @@
 | Source files, working platform, start instructions, data release, build script, full dataset | repo; README; `serve.py`; `scripts/05_build_data.py`; 218,291 messages loaded | yes |
 | Two-question plan, annotated changed decision | `docs/investigation_plan.md` | yes |
 | Two findings: filters, counts or rates, source IDs, one multi-source with alternative reading | `docs/findings.md` | numbers reproduced in `outputs/` |
-| Load / interaction time, device, contributions | `docs/performance_and_contributions.md` | **TO DO: measure on the demo laptop; fill in members** |
+| Load / interaction time, device, contributions | `docs/performance_and_contributions.md` | load measured on demo laptop (105 ms); **TO DO: one interaction time, laptop model, member contributions (left empty for the group)** |
 | Submit a specific commit or ZIP by 2 Dec 2026 23:59 PST | note the final commit hash; check the course announcement for where | **TO DO** |

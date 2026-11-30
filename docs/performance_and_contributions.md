@@ -4,7 +4,7 @@
 - Device: headless Google Chrome on a Linux cloud container (not the demo laptop). Full dataset: 218,291 messages, 13,618 trips, 2,250 shipments; 4.0 MB of data files in `web/data/`.
 - Load (fetch + parse + first render of all five views): about 110-116 ms (fetch 62-68 ms, parse 80-87 ms).
 - One interaction (filter, brush, selection) recomputes every view from raw rows: 11-39 ms (5 runs: 15, 39, 18, 11, 17 ms).
-- **To do on the demo laptop:** open the page and read the line "Load … ms · last interaction … ms" at the bottom of the left panel; write the numbers and the laptop model here: ______
+- **Demo laptop (measured by the user, full dataset, footer line of the page):** load 105 ms. Last interaction: ______ ms (click a brush/filter once and read the footer). Laptop model and browser: ______
 
 ## Design notes
 - Rate, not counts, whenever periods differ in length; mention rates use human messages as the denominator with zero-mention messages kept.
