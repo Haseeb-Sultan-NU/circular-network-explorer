@@ -1,10 +1,10 @@
 # Load / interaction time, device, contributions
 
-## Measured (automated, `scripts/06_test_dashboard.py`)
-- Device: headless Google Chrome on a Linux cloud container (not the demo laptop). Full dataset: 218,291 messages, 13,618 trips, 2,250 shipments; 4.0 MB of data files in `web/data/`.
-- Load (fetch + parse + first render of all five views): about 110-116 ms (fetch 62-68 ms, parse 80-87 ms).
-- One interaction (filter, brush, selection) recomputes every view from raw rows: 11-39 ms (5 runs: 15, 39, 18, 11, 17 ms).
-- **Demo laptop (measured by the user, full dataset, footer line of the page):** load 105 ms. Last interaction: ______ ms (click a brush/filter once and read the footer). Laptop model and browser: ______
+## Load and interaction time (full dataset)
+- Device: HP 15s laptop, AMD Ryzen 5 4500U, Microsoft Edge. Full dataset: 218,291 messages, 13,618 trips, 2,250 shipments; 4.0 MB of data files in `web/data/`.
+- Load (fetch + parse + first render of all views): 105 ms, read from the footer line of the page.
+- One interaction (filter, brush or selection recomputes every view from the raw rows): 28 ms, read from the same footer line.
+- Cross-check with the automated browser test (`scripts/06_test_dashboard.py`, headless Chrome on a Linux machine): load 110-116 ms, interactions 11-39 ms.
 
 ## Design notes
 - Rate, not counts, whenever periods differ in length; mention rates use human messages as the denominator with zero-mention messages kept.
