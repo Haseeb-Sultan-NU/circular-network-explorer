@@ -1,0 +1,25 @@
+location_id,name,country_id,tier,mentions_all,mentions_human,mentions_service,distinct_senders,trip_arrivals,trip_departures,ship_receipts,ship_units_received,checkins_confirmed,events
+L01,Port Alder,C01,hub,8651,8576,75,4953,2257,958,206,1138,0.0,0.0
+L02,Wrenford,C01,secondary,778,718,60,687,604,1258,60,300,151.0,4.0
+L03,Greywick,C01,secondary,730,654,76,638,624,1249,60,296,87.0,4.0
+L04,Stonebay,C01,secondary,686,598,88,575,572,1249,61,292,54.0,2.0
+L05,Crown Quay,C02,hub,8767,8693,74,5025,1218,367,170,853,120.0,3.0
+L06,Millhaven,C02,secondary,644,564,80,548,329,609,74,359,37.0,1.0
+L07,Rosethorn,C02,secondary,713,633,80,606,349,603,74,386,74.0,2.0
+L08,Elswick,C02,secondary,655,583,72,561,334,615,64,379,41.0,2.0
+L09,North Mere,C03,hub,8559,8480,79,5005,1190,333,191,1022,44.0,3.0
+L10,Bracken,C03,secondary,639,555,84,543,302,562,54,261,0.0,0.0
+L11,Sedgeport,C03,secondary,709,650,59,629,338,541,55,236,32.0,1.0
+L12,Larkbridge,C03,secondary,680,610,70,578,276,565,63,351,0.0,0.0
+L13,Lake Vesper,C04,hub,8657,8580,77,5016,1106,297,196,1079,22.0,1.0
+L14,Ashmill,C04,secondary,737,644,93,622,300,481,73,406,98.0,3.0
+L15,Bramble Quay,C04,secondary,648,591,57,571,267,503,70,281,14.0,1.0
+L16,Low Heath,C04,secondary,642,578,64,552,253,530,64,329,100.0,4.0
+L17,Southpoint,C05,hub,8618,8560,58,5026,959,254,190,907,0.0,0.0
+L18,New Kiln,C05,secondary,677,600,77,579,259,425,61,296,38.0,1.0
+L19,Red Fen,C05,secondary,697,615,82,589,265,398,55,264,60.0,2.0
+L20,Old Orchard,C05,secondary,699,635,64,617,293,478,67,370,103.0,3.0
+L21,Cape Lantern,C06,hub,8592,8511,81,5020,826,236,186,975,71.0,3.0
+L22,Clearbrook,C06,secondary,631,569,62,555,228,376,48,279,18.0,1.0
+L23,High Dune,C06,secondary,640,579,61,563,244,342,52,210,23.0,2.0
+L24,Willow Head,C06,secondary,633,561,72,543,225,389,56,382,68.0,4.0
