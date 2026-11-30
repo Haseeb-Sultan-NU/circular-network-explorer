@@ -1,19 +1,21 @@
-# FDV Assignment 3 - Global Connections Explorer
-Deadline: 2 Dec 2026 23:59 PST. Dataset: 2025 archive (Assignment-3-Dataset.zip), see docs/Data-dictionary.md.
-Put the CSVs in `data/` (not tracked by git), then run `python3 scripts/01_profile.py`.
-## Phases
-1. Validate and profile data (scripts/01_profile.py -> outputs/)
-2. Choose two investigation questions from the data
-3. Run investigations, record source IDs
-4. Build D3 platform
-5. Package and rehearse
+# Circular Network Explorer (FDV Assignment 3)
+Interactive D3 dashboard that traces who talked, who traveled, and what shipped across a fictional repair-clinic network. It compares messages, trips, shipments and event check-ins, and every number links back to its source rows.
 
-## Run the analysis
+**Data release:** 2025 archive supplied with Assignment 3 (`Assignment-3-Dataset.zip`, 13 CSVs; see `docs/Data-dictionary.md`). All entities and geography are fictional.
+
+## Run it (needs only Python 3, no installs)
 ```
-pip install pandas
-python3 scripts/01_profile.py      # validation and profile
-python3 scripts/02_explore.py      # city measures, August service burst
-python3 scripts/03_investigate.py  # tests for questions A and B
-python3 scripts/04_checks.py       # follow-up checks
+python3 serve.py            # opens http://localhost:8000/index.html      (Windows: double-click start.bat)
 ```
-Docs: `docs/investigation_plan.md`, `docs/findings.md`. Results: `outputs/`. Status: phases 1-3 done; dashboard (D3) not built yet.
+`web/data/` already holds the full dataset in compact form, so the dashboard runs straight from this repo. D3 v7 is bundled in `web/lib/` (works offline).
+
+## Rebuild the data / re-run the analysis (needs the CSVs in `data/` and `pip install pandas`)
+```
+python3 scripts/05_build_data.py       # CSVs -> web/data/ (all rows kept)
+python3 scripts/01_profile.py ... 04_checks.py   # profiling, comparisons, findings tests -> outputs/
+pip install playwright && python3 scripts/06_test_dashboard.py   # browser test: dashboard numbers vs CSVs
+```
+## What is where
+- `web/` the platform (index.html, app.js, style.css). Views: timeline with brush (human vs service), organization tree, direction-aware message matrix, geographic flow map (trips / shipments), evidence panel (messages, trip & shipment IDs, event check-ins), period A/B comparison.
+- `docs/investigation_plan.md` two-question plan; `docs/findings.md` two findings with counts and source IDs; `docs/demo_script.md` steps for the live demo; `docs/performance_and_contributions.md`.
+- `outputs/` every result file referenced in the docs; `outputs/06_test_log.md` the browser verification; `outputs/screens/` screenshots.

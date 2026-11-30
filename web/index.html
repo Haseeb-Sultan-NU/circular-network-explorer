@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular Network Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><h1>Circular Network Explorer</h1><span class="sub">2025 archive &middot; all dates UTC &middot; fictional data</span></div>
+  <div id="scope" aria-live="polite"></div>
+  <button id="reset" class="btn primary" title="Clear every filter and selection">Reset all</button>
+</header>
+<div class="layout">
+<aside id="side" aria-label="Filters">
+  <h2>Period</h2>
+  <div class="seg" role="radiogroup" aria-label="Which period the brush edits">
+    <label><input type="radio" name="per" value="A" checked> A</label>
+    <label><input type="radio" name="per" value="B"> B</label>
+  </div>
+  <div class="dates"><label>From <input type="date" id="d0" min="2025-01-01" max="2025-12-31"></label><label>To <input type="date" id="d1" min="2025-01-01" max="2025-12-31"></label></div>
+  <div class="presets" id="presets"></div>
+  <button id="defB" class="btn small">Define period B (copy of A)</button>
+  <p class="note">Brush the timeline or type dates. The active period drives every view; A and B are compared in the table.</p>
+
+  <h2>Accounts</h2>
+  <label class="chk"><input type="checkbox" id="acH" checked><i class="sw" style="background:var(--human)"></i>Human</label>
+  <label class="chk"><input type="checkbox" id="acS" checked><i class="sw" style="background:var(--service)"></i>Service accounts (12)</label>
+
+  <h2>Topics</h2><div id="topics"></div>
+
+  <h2>Organization</h2>
+  <select id="orgSel" aria-label="Organization"></select>
+  <h2>Country</h2>
+  <select id="ctrySel" aria-label="Country"></select>
+  <p class="note">Messages: country of sender or recipient home base. Trips and shipments: origin or destination country.</p>
+
+  <h2>Network</h2>
+  <div class="seg"><label><input type="radio" name="lvl" value="institute" checked> Institute</label><label><input type="radio" name="lvl" value="unit"> Unit</label></div>
+
+  <label class="chk"><input type="checkbox" id="offd">Hide messages inside one group</label>
+
+  <h2>Map</h2>
+  <div class="seg"><label><input type="radio" name="mode" value="trips" checked> Trips</label><label><input type="radio" name="mode" value="shipments"> Shipments</label></div>
+  <div class="seg" id="dateField"></div>
+  <div class="seg" id="shipMeasure" hidden><label><input type="radio" name="sm" value="units" checked> Units</label><label><input type="radio" name="sm" value="count"> Consignments</label></div>
+  <div class="seg"><label><input type="radio" name="grp" value="city" checked> City</label><label><input type="radio" name="grp" value="country"> Country</label></div>
+  <div class="seg" id="cityDirBox"><label><input type="radio" name="cdir" value="into" checked> Into city</label><label><input type="radio" name="cdir" value="from"> From</label><label><input type="radio" name="cdir" value="both"> Both</label></div>
+  <div id="perf" class="note"></div>
+</aside>
+
+<main>
+  <section class="card" id="p-time">
+    <div class="ch"><h2>Message activity per day</h2><span class="unit">messages per day &middot; date field: message send time (UTC) &middot; drag to select a period</span></div>
+    <div class="legend" id="timeLegend"></div>
+    <svg id="timeline" role="img" aria-label="Daily message counts, human and service accounts"></svg>
+    <div id="cityStrip" hidden>
+      <div class="ch"><h3 id="cityStripTitle"></h3><span class="unit">count per day; messages and trip legs are different units</span></div>
+      <div class="legend" id="cityLegend"></div>
+      <svg id="citychart" role="img" aria-label="Daily place mentions and trip arrivals for the selected city"></svg>
+    </div>
+  </section>
+
+  <section class="card" id="p-compare">
+    <div class="ch"><h2>Compare periods</h2><span class="unit">rates per day because the periods can have different lengths &middot; same filters, group and measure</span></div>
+    <div id="compare"></div>
+  </section>
+
+  <div class="row3">
+    <section class="card" id="p-tree">
+      <div class="ch"><h2>Organization</h2><span class="unit">consortium &rsaquo; institute &rsaquo; unit &middot; click a name to filter, a triangle to open</span></div>
+      <div class="treebox"><svg id="tree" role="tree"></svg></div>
+      <div id="orgInfo"></div>
+    </section>
+    <section class="card" id="p-net">
+      <div class="ch"><h2>Who writes to whom</h2><span class="unit" id="netUnit"></span></div>
+      <svg id="matrix" role="img" aria-label="Directed message matrix: rows are senders, columns are recipients"></svg>
+      <div class="legend" id="netLegend"></div>
+    </section>
+    <section class="card" id="p-map">
+      <div class="ch"><h2 id="mapTitle">Flows</h2><span class="unit" id="mapUnit"></span></div>
+      <svg id="map" role="img" aria-label="Flow map of trips or shipments between fictional cities"></svg>
+      <div class="legend" id="mapLegend"></div>
+    </section>
+  </div>
+
+  <section class="card" id="p-evid">
+    <div class="ch"><h2>Evidence</h2><span class="unit" id="evUnit"></span></div>
+    <div class="tabs" id="tabs">
+      <button data-tab="messages" class="on">Messages</button><button data-tab="movement">Trips &amp; shipments</button><button data-tab="events">Events &amp; check-ins</button>
+    </div>
+    <div id="evBody"></div>
+  </section>
+</main>
+</div>
+<div id="tip" role="status"></div>
+<script src="lib/d3.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

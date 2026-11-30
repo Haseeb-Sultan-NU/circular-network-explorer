@@ -1,0 +1,41 @@
+# Dashboard test log
+
+- first load (network+parse+first render): {'fetchMs': 75, 'parseMs': 94, 'lastUpdateMs': 33, 'loadMs': 127, 'firstRenderMs': 127}; wall 232 ms
+- [PASS] matrix total messages (full year, all accounts): app=218291 source=218291
+- [PASS] period A human messages: app=4251 source=4251
+- [PASS] period A service messages: app=6762 source=6762
+- [PASS] period A days: app=7 source=7
+- [PASS] period B human messages: app=12960 source=12960
+- [PASS] period B service messages: app=384 source=384
+- [PASS] period B days: app=24 source=24
+- [PASS] unit-level matrix size: app=24 source=24
+- [PASS] busiest unit link U20->U20: evidence message count: app=12663 source=12663
+- [PASS] first evidence row id: app=M000024 source=M000024
+- evidence row text check: 'M000024\t2025-01-01 03:07:03\tP04700 · U20\tP16604 · U20\tmethods\tdirect\t\tI updated bench availability. Please use the revised copy.'
+- [PASS] brush drag created a new, shorter period: app=1 source=1
+- brush drag selected 2025-08-08 -> 2025-08-29 (22 days)
+- [PASS] brush-selected period human messages: app=12637 source=12637
+- [PASS] brush-selected period service messages: app=5102 source=5102
+- [PASS] date input mirrors brush: app=2025-08-08 source=2025-08-08
+- [PASS] Wrenford human mentions in Aug (Finding 1: 123): app=123 source=123
+- [PASS] Wrenford mentions 25-31 Aug: app=98 source=98
+- [PASS] trips into Wrenford by arrival date (full year): app=604 source=604
+- [PASS] heaviest flow into Wrenford weight: app=213 source=213
+- [PASS] movement evidence trip legs: app=213 source=213
+- movement first row: 'R00043\tP19930\tPort Alder\tWrenford\t2025-01-01\t2025-01-01\ttraining'
+- [PASS] shipment units, receipt date, full year: app=11651 source=11651
+- [PASS] shipment consignments: app=2250 source=2250
+- [PASS] shipments by dispatch date, Jan 1-31 consignments: app=199 source=199
+- [PASS] country-level shipment units total: app=11651 source=11651
+- [PASS] org filter I01: messages (sender or recipient in branch): app=29958 source=29958
+- [PASS] org filter I01: trip legs by traveler unit: app=1123 source=1123
+- [PASS] reset restores totals: app=218291 source=218291
+- [PASS] E043 check-ins: app=57 source=57
+- [PASS] E043 with arrival: app=44 source=44
+- [PASS] E047 (drill) check-ins matched: app=4 source=4
+- org info (I01, snapshot 2025-06-30): 'Meridian Lab (institute): 2 units, 2,001 accounts\nUnits: Meridian Lab Methods; Meridian Lab Operations\nActive project members on snapshot date 2025-06-30 (end of period A; start ≤ date < end, blank end = ongoing). Distinct people; projects overlap, so rows do not add up.\nProject\tDistinct people\nShared Bench\t89\nField Clinics\t68\nRepair Methods\t62\nInventory Review\t56\nIn any project (union)\t250'
+- source: I01 active members at 2025-06-30 by project: {'J01': 89, 'J02': 68, 'J03': 62, 'J04': 56}; union 250
+- interaction time (full recompute of all views, 5 runs, ms): [15, 11, 17, 11, 14]
+- JS errors: none
+
+**0 failures**: []
