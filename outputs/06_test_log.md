@@ -1,6 +1,6 @@
 # Dashboard test log
 
-- first load (network+parse+first render): {'fetchMs': 75, 'parseMs': 94, 'lastUpdateMs': 33, 'loadMs': 127, 'firstRenderMs': 127}; wall 232 ms
+- first load (network+parse+first render): {'fetchMs': 52, 'parseMs': 73, 'lastUpdateMs': 31, 'loadMs': 103, 'firstRenderMs': 103}; wall 199 ms
 - [PASS] matrix total messages (full year, all accounts): app=218291 source=218291
 - [PASS] period A human messages: app=4251 source=4251
 - [PASS] period A service messages: app=6762 source=6762
@@ -35,7 +35,11 @@
 - [PASS] E047 (drill) check-ins matched: app=4 source=4
 - org info (I01, snapshot 2025-06-30): 'Meridian Lab (institute): 2 units, 2,001 accounts\nUnits: Meridian Lab Methods; Meridian Lab Operations\nActive project members on snapshot date 2025-06-30 (end of period A; start ≤ date < end, blank end = ongoing). Distinct people; projects overlap, so rows do not add up.\nProject\tDistinct people\nShared Bench\t89\nField Clinics\t68\nRepair Methods\t62\nInventory Review\t56\nIn any project (union)\t250'
 - source: I01 active members at 2025-06-30 by project: {'J01': 89, 'J02': 68, 'J03': 62, 'J04': 56}; union 250
-- interaction time (full recompute of all views, 5 runs, ms): [15, 11, 17, 11, 14]
+- [PASS] clear-city button clears city: app=-1 source=-1
+- [PASS] movement tab with no selection lists every trip leg: app=13618 source=13618
+- [PASS] evidence-panel topic filter (Port Alder, field-operations): app=1625 source=1625
+- [PASS] sidebar checkbox follows evidence topic filter: app=false,false,true,false source=false,false,true,false
+- interaction time (full recompute of all views, 5 runs, ms): [9, 9, 10, 12, 13]
 - JS errors: none
 
 **0 failures**: []

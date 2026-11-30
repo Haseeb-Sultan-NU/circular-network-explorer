@@ -89,6 +89,14 @@ with sync_playwright() as pw:
     t = pg.inner_text("#orgInfo"); w(f"- org info (I01, snapshot 2025-06-30): {t[:420]!r}")
     mem = R("memberships"); ppl = set(p[p.unit_id.isin(['U01','U02'])].person_id); act = mem[mem.person_id.isin(ppl) & (mem.start <= '2025-06-30') & (mem.end.isna() | (mem.end > '2025-06-30'))]
     w(f"- source: I01 active members at 2025-06-30 by project: {act.groupby('project_id').person_id.nunique().to_dict()}; union {act.person_id.nunique()}")
+    # 12 audit additions: clear buttons, topic filter in evidence panel, all-records movement list
+    pg.click("#reset"); pg.evaluate("__app.S.city=0;__app.update()"); pg.click("#scope button:has-text('clear city')"); pg.wait_for_timeout(200); check("clear-city button clears city", pg.evaluate("__app.S.city"), -1)
+    pg.click("#tabs button[data-tab=movement]"); pg.wait_for_timeout(200); check("movement tab with no selection lists every trip leg", int(pg.inner_text("#evBody .kpi").split(" trip")[0].replace(",", "")), len(tr))
+    pg.click("#tabs button[data-tab=messages]"); pg.evaluate("__app.S.city=0;__app.update()"); pg.select_option("#evBody select", "2"); pg.wait_for_timeout(300)
+    pa = m.merge(c, on="conversation_id").merge(R("tags"), on="conversation_id"); pa = pa[(pa.location_id == "L01") & (pa.topic == "field-operations")]
+    check("evidence-panel topic filter (Port Alder, field-operations)", int(pg.inner_text("#evBody .kpi").split(" messages")[0].replace(",", "")), len(pa))
+    check("sidebar checkbox follows evidence topic filter", pg.evaluate("[...document.querySelectorAll('#topics input')].map(c=>c.checked).join()"), "false,false,true,false")
+    pg.click("#reset")
     # 11 timing
     tm = []
     for _ in range(5):

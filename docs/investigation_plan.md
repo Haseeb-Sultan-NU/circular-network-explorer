@@ -29,7 +29,7 @@ Human = sender is not one of the 12 service accounts. Joins: conversations.conve
 
 **2. What is counted.** Row = one check-in (`attendance`) joined to `events` (venue, date, kind, status) and `people` (home). Match = a `trips` leg with same `person_id`, `destination_id` = venue, and `arrive` within 7 days before the event date. Counted per check-in (distinct person-event pairs). Controls: (a) same venue and date with a random non-service person (seed 42); (b) same attendees with the event date moved +45 days.
 
-**3. Competing explanation.** Attendees may simply be local (home = venue) or travel for other reasons; check-ins and arrivals may coincide by chance in busy cities. We check local vs non-local, both controls, and the matched trips' stated purpose. A match is co-occurrence only; it cannot show why someone travelled.
+**3. Competing explanation.** Attendees may simply be local (home = venue) or travel for other reasons; check-ins and arrivals may coincide by chance in busy cities. We check local vs non-local, both controls, and the matched trips' stated purpose. A match is co-occurrence only; it cannot show why someone travelled. What would change our mind: if random persons or a shifted event date matched about as often as real attendees, or if all event kinds matched equally, the pattern would be generic and not tied to clinic events.
 
 **4. Views and controls.** Evidence panel for an event: event row, its check-ins, each person's matched trip IDs; map filtered to the venue and the pre-event window; timeline set to the event date range. Reset returns to the overview.
 

@@ -14,7 +14,9 @@
 - Wrenford in August is not explained: 98 of its 123 human mentions fall on 25-31 Aug (13-15 a day), the same week as the service-account burst, with no event row and only 43 arrivals that month (average 50). We do not know why.
 - A mention is not a visit: only 3.6% of human mentions come from senders whose home is the mentioned city.
 - This shows timing, not cause. We cannot say whether messages led to travel or both followed a plan.
-**Reproduce.** Run the two scripts; open the CSVs named above. In the dashboard: brush the date range to the month, select the city, read the messages with topic = field-operations, then the trip legs into that city.
+**Does it hold? (comparison cases).** Open-day, review and training events show no such mention surge (0.6x-1.5x of a normal day), so the pattern is specific to the 5 clinic events. Using human-only denominators removes the service-account burst as an explanation. A different grouping (hubs vs secondary cities, windows H1/H2) leaves the rank order of cities stable (0.82-0.93 for mentions and trips).
+**Source IDs.** Messages: M151947, M152041, M152069 (field-operations mentions of Wrenford in 7-14 Sep; 45 such messages, e.g. "Please share any changes to equipment staging with the team. Site listed: Wrenford."). Trips arriving in Wrenford 14-16 Sep (51 legs): R09336, R09337, R09338, R09339, ... Events: E043, E044, E045, E046, E047. Unexplained week: M135487, M135680, M136101, M136203 (4 of the 98 human mentions of Wrenford on 25-31 Aug).
+**Reproduce in the dashboard.** Events & check-ins tab -> click E043 (selects Wrenford) -> click preset Sep -> read the strip under the timeline and the compare table (5.0 mentions per 1,000 human messages, 89 of 17,650) -> Messages tab, topic = field-operations -> Trips & shipments tab.
 
 ## Finding 2 - Clinic check-ins match a trip arrival 1-3 days earlier; other event kinds do not (sources: attendance, events, trips, people)
 **Filters.** Check-in matched to a trip with the same person, destination = event venue, arrival 0-7 days before the event date.
@@ -27,7 +29,12 @@
 - Check-in and arrival co-occurring does not show why anyone travelled, who carried equipment, or a causal chain.
 - Only 5 clinic events: the 77% rests on 217 check-ins from 5 venues.
 - Training, review and open-day events show no arrival pattern, so absence of a trip should not be read as absence of travel.
-**Reproduce.** `outputs/03_B_checkin_trip_match_7d.csv` has one row per check-in with `hit`; `outputs/04_B1_clinic_events.csv` per clinic event. In the dashboard: select event E043, list check-ins, open one person's trip legs.
+**Does it hold?** Yes on every variant tried: windows of [-7,0], [-3,3] and [-14,0] days all give the same 168 matches; non-clinic kinds stay at about 0%; both controls stay below 0.2%; local and non-local clinic attendees match at similar rates (8/10 and 159/207).
+**Source IDs.** E043 matches: R09336 (P16790), R09337 (P21216), R09338 (P15354), R09339 (P16417), ... 44 trips; 13 E043 check-ins with no trip, e.g. P07776, P09250, P01373. E047 (drill): R11900 (P03059), R11959 (P05728), R12013 (P21780), R12014 (P11388).
+**Reproduce.** `outputs/03_B_checkin_trip_match_7d.csv` has one row per check-in with `hit`; `outputs/04_B1_clinic_events.csv` per clinic event. In the dashboard: Events & check-ins tab -> click E043 -> the table lists each check-in with its matched trip ID.
+
+## Displayed numbers checked against source rows
+`scripts/06_test_dashboard.py` drives the dashboard in a real browser and recomputes each displayed number from the CSVs with pandas; results in `outputs/06_test_log.md` (message totals, period rates after a real brush drag, the busiest matrix cell and its first message ID, trips into Wrenford and the heaviest flow, shipment units/consignments by receipt and dispatch date, country totals, organization filter, E043/E047 matches, project membership at a snapshot date, topic filter, no-selection record list).
 
 ## Open items (not explained by the data so far)
 1. Wrenford 25-31 Aug mention burst (above).

@@ -282,7 +282,7 @@ async function main() {
     mp.selectAll('.empty-msg').remove();
     if (nflows === 0) mp.append('text').attr('class', 'empty-msg').attr('x', MW / 2).attr('y', MH / 2).attr('text-anchor', 'middle').attr('fill', C.text2).text('No ' + (S.mode === 'trips' ? 'trips' : 'shipments') + ' match the current filters.');
     $('mapLegend').replaceChildren(mk('span', null, [Object.assign(mk('i'), { style: `background:${col};height:4px` }), `${fmt(total)} ${unitW} in ${fmt(nflows)} routes`]),
-      mk('span', null, [nflows > CAP ? `Showing the ${CAP} heaviest of ${fmt(nflows)} routes (rest are in the evidence table).` : 'All routes shown.']),
+      mk('span', null, [nflows > CAP ? `Showing the ${CAP} heaviest of ${fmt(nflows)} routes. All ${fmt(rows)} records are listed in the Trips & shipments tab; click a city or line to narrow them.` : 'All routes shown.']),
       mk('span', null, [Object.assign(mk('i', { className: 'box' }), { style: `border:2px solid ${C.mention};background:#fff` }), 'circle = place mentions']),
       mk('span', null, ['Scroll to zoom, drag to pan']));
     if (S.mode === 'shipments' && S.org >= 0) $('mapLegend').appendChild(mk('span', null, ['Organization filter does not apply to shipments (no person on a shipment row).']));
@@ -319,7 +319,10 @@ async function main() {
       $('evUnit').textContent = hasSel ? desc : '';
       const srch = mk('input', { type: 'search', placeholder: 'Search message text…', value: S.search, 'aria-label': 'Search message text' });
       srch.oninput = e => { S.search = e.target.value; S.page = 0; clearTimeout(renderEvidence.t); renderEvidence.t = setTimeout(() => { renderEvidence(); const i = $('evBody').querySelector('input'); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); };
-      body.appendChild(mk('div', { className: 'bar' }, [mk('span', null, ['Text search: ']), srch, mk('span', { className: 'note' }, ['Topic and account filters are in the sidebar. Rows below respect the period, filters and selection.'])]));
+      const tsel = mk('select', { 'aria-label': 'Filter messages by topic', style: 'width:auto' }, [mk('option', { value: 'all', textContent: 'all topics' }), ...TOP.map((t, i) => mk('option', { value: String(i), textContent: t })), mk('option', { value: 'multi', textContent: 'several (set in sidebar)', hidden: S.topics.size < 2 || S.topics.size === 4 })]);
+      tsel.value = S.topics.size === 4 ? 'all' : S.topics.size === 1 ? String([...S.topics][0]) : 'multi';
+      tsel.onchange = e => { if (e.target.value !== 'multi') setTopics(e.target.value === 'all' ? [0, 1, 2, 3] : [+e.target.value]); };
+      body.appendChild(mk('div', { className: 'bar' }, [mk('span', null, ['Topic: ']), tsel, mk('span', null, ['Text search: ']), srch, mk('span', { className: 'note' }, ['Rows below respect the period, the sidebar filters and the selection.'])]));
       if (!hasSel) { body.appendChild(mk('div', { className: 'empty' }, ['Select a cell in the “Who writes to whom” matrix, or a city on the map, to list the messages behind it.'])); return; }
       const rows = messageRows(), tot = rows.length;
       if (!tot) { body.appendChild(mk('div', { className: 'empty' }, ['No messages match this selection with the current period and filters.'])); return; }
@@ -336,8 +339,7 @@ async function main() {
   }
   function renderMovement(body) {
     const [a, b] = rng(), hasSel = S.flow || S.city >= 0, trip = S.mode === 'trips';
-    $('evUnit').textContent = hasSel ? (S.flow ? `${renderMap.nd.find(z => z.id === S.flow.o).name} → ${renderMap.nd.find(z => z.id === S.flow.d).name}` : `${L[S.city].name} (${S.cityDir})`) + ` · ${trip ? 'trips' : 'shipments'}` : '';
-    if (!hasSel) { body.appendChild(mk('div', { className: 'empty' }, ['Click a flow line (or a city) on the map to list the trip or shipment IDs behind it. The mode (trips/shipments) follows the map setting.'])); return; }
+    $('evUnit').textContent = (hasSel ? (S.flow ? `${renderMap.nd.find(z => z.id === S.flow.o).name} → ${renderMap.nd.find(z => z.id === S.flow.d).name}` : `${L[S.city].name} (${S.cityDir})`) : 'no flow or city selected: every record in the period and filters') + ` · ${trip ? 'trips' : 'shipments'}`;
     const rows = []; const N = trip ? trips.person.length : ships.qty.length;
     for (let k = 0; k < N; k++) { if (trip ? !passTrip(k, a, b) : !passShip(k, a, b)) continue;
       if (S.flow && !(nodeOf(trip ? trips.origin_id[k] : ships.origin_id[k]) === S.flow.o && nodeOf(trip ? trips.destination_id[k] : ships.destination_id[k]) === S.flow.d)) continue; rows.push(k); }
@@ -391,7 +393,12 @@ async function main() {
     add('Accounts:', (S.acct.human ? 'human' : '') + (S.acct.human && S.acct.service ? '+' : '') + (S.acct.service ? 'service' : '') || 'none');
     add('Topics:', S.topics.size === 4 ? 'all' : [...S.topics].map(i => TOP[i]).join(', ') || 'none');
     add('Org:', S.org < 0 ? 'all' : orgs[S.org].name); add('Country:', S.country < 0 ? 'all' : ctryName(S.country));
-    add('City:', S.city < 0 ? '—' : L[S.city].name); add('Link:', S.edge ? `${orgs[groups[S.edge.s]].id}→${orgs[groups[S.edge.r]].id}` : S.flow ? 'map flow' : '—');
+    add('City:', S.city < 0 ? '—' : L[S.city].name);
+    add('Link:', S.edge ? `${orgs[groups[S.edge.s]].id}→${orgs[groups[S.edge.r]].id}` : S.flow ? 'map flow' : '—');
+    const clr = (t, f) => sc.appendChild(mk('button', { className: 'btn small', textContent: t, onclick: f }));
+    if (S.city >= 0) clr('✕ clear city', () => { S.city = -1; S.event = -1; update(); });
+    if (S.edge) clr('✕ clear link', () => { S.edge = null; update(); });
+    if (S.flow) clr('✕ clear flow', () => { S.flow = null; update(); });
   }
   const presets = [['Full year', [0, ND - 1]], ['H1', [0, 180]], ['H2', [181, ND - 1]], ['Aug 1–24', [strDay('2025-08-01'), strDay('2025-08-24')]], ['Aug 25–31', [strDay('2025-08-25'), strDay('2025-08-31')]], ['Sep', [strDay('2025-09-01'), strDay('2025-09-30')]], ['Nov', [strDay('2025-11-01'), strDay('2025-11-30')]]];
   $('presets').replaceChildren(...presets.map(([l, r]) => mk('button', { className: 'btn small', textContent: l, onclick: () => { S.ranges[S.active] = r.slice(); update(); } })));
@@ -418,6 +425,7 @@ async function main() {
     $('shipMeasure').hidden = S.mode !== 'shipments';
   }
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderEvidence(); });
+  function setTopics(list) { S.topics = new Set(list); S.page = 0; document.querySelectorAll('#topics input').forEach((c, i) => c.checked = S.topics.has(i)); update(); }
   function resetAll() {
     Object.assign(S, { ranges: { A: [0, ND - 1], B: null }, active: 'A', topics: new Set([0, 1, 2, 3]), org: -1, country: -1, city: -1, cityDir: 'into', edge: null, flow: null, search: '', page: 0, mpage: 0, event: -1, tab: 'messages' });
     S.acct.human = S.acct.service = true; $('acH').checked = $('acS').checked = true; document.querySelectorAll('#topics input').forEach(c => c.checked = true); $('orgSel').value = '-1'; $('ctrySel').value = '-1'; S.offd = false; $('offd').checked = false;
