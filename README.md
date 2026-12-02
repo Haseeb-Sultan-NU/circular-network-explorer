@@ -1,4 +1,6 @@
 # Circular Network Explorer (FDV Assignment 3)
+
+Group: Haseeb Sultan (22i-0874), Abdul Basit (22i-0866), Talha Araiz (22i-0796)
 Interactive D3 dashboard that traces who talked, who traveled, and what shipped across a fictional repair-clinic network. It compares messages, trips, shipments and event check-ins, and every number links back to its source rows.
 
 **Data release:** 2025 archive supplied with Assignment 3 (`Assignment-3-Dataset.zip`, 13 CSVs; see `docs/Data-dictionary.md`). All entities and geography are fictional.

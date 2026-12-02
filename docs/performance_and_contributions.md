@@ -15,6 +15,6 @@
 ## Contributions
 | Member | Contribution |
 |---|---|
-| Member 1 | Data checks and counting rules; data build (`scripts/01`-`05`, `web/data/`); investigation plan; two findings with source IDs; data dictionary notes; README. Live task: check an interpretation with linked views. |
-| Member 2 | Timeline with brush and period A/B; organization tree and project counts; message matrix; period comparison table; message evidence table and topic filter. Live task: compare two periods. |
-| Member 3 | Geographic flow map and zoom; trips and shipments (units/consignments, country and city filters); event check-ins and trip matching; movement and event evidence tables. Live task: follow a map flow to source records. |
+| Haseeb Sultan (22i-0874) | Data checks and counting rules; data build (`scripts/01`-`05`, `web/data/`); investigation plan; two findings with source IDs; data dictionary notes; README. Live task: check an interpretation with linked views. |
+| Abdul Basit (22i-0866) | Timeline with brush and period A/B; organization tree and project counts; message matrix; period comparison table; message evidence table and topic filter. Live task: compare two periods. |
+| Talha Araiz (22i-0796) | Geographic flow map and zoom; trips and shipments (units/consignments, country and city filters); event check-ins and trip matching; movement and event evidence tables. Live task: follow a map flow to source records. |
