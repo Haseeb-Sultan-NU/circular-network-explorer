@@ -19,5 +19,5 @@ pip install playwright && python3 scripts/06_test_dashboard.py   # browser test:
 ```
 ## What is where
 - `web/` the platform (index.html, app.js, style.css). Views: timeline with brush (human vs service), organization tree, direction-aware message matrix, geographic flow map (trips / shipments), evidence panel (messages, trip & shipment IDs, event check-ins), period A/B comparison.
-- `docs/investigation_plan.md` two-question plan; `docs/findings.md` two findings with counts and source IDs; `docs/demo_script.md` steps for the live demo; `docs/performance_and_contributions.md`.
+- `docs/investigation_plan.md` two-question plan; `docs/findings.md` two findings with counts and source IDs; `docs/demo_script.md` steps for the live demo; `docs/performance_and_contributions.md`; `docs/Report.docx` combined report.
 - `outputs/` every result file referenced in the docs; `outputs/06_test_log.md` the browser verification; `outputs/screens/` screenshots.
